@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technician Certification | TechTalent</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="certification.css">
+</head>
+<body>
+
+    <header class="site-header"> 
+        <nav class="nav-container"> 
+            <div class="nav-logo">TechTalent</div>
+            <ul class="nav-links"> 
+                <li><a href="#">Help Center</a></li>
+                <li><a href="#" class="nav-badge">Onboarding Mode</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="onboarding-main">
+        
+        <section class="form-section">
+            <div class="section-header">
+                <h1>Primary Certification</h1>
+                <p>Provide your active licenses and safety certifications to enhance your profile and increase job opportunities.</p>
+            </div>
+
+            <form class="certification-form" action="techhire-jobs.html"> 
+                <div class="form-group">
+                    <label for="cert-name">Certification Type</label>
+                    <input type="text" id="cert-name" placeholder="e.g. Certified Welder, CompTIA A+" class="input-field" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="cert-org">Issuing Organization</label>
+                    <input type="text" id="cert-org" placeholder="e.g. AWS, Cisco, OSHA" class="input-field" required>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">Save & Continue</button>
+                </div>
+            </form>
+        </section>
+
+        <aside class="status-sidebar">
+            <div class="status-card">
+                <h2>Onboarding Progress</h2>
+                
+                <div class="timeline">
+                    <div class="timeline-item status-complete">
+                        <div class="timeline-icon">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h3>Identity Check</h3>
+                            <p>Confirmed via government ID</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item status-pending">
+                        <div class="timeline-icon">
+                            <i class="fa-solid fa-circle-notch fa-spin"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h3>Background Screening</h3>
+                            <p>Currently processing</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item status-active">
+                        <div class="timeline-icon">
+                            <i class="fa-regular fa-circle"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h3>Trade Certification</h3>
+                            <p>Awaiting inputs</p>
+                        </div>
+                    </div>
+                </div>
+
+                <blockquote class="status-tip">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <p>Verified technicians have significantly higher chances of getting hired and unlock access to premium contracts.</p>
+                </blockquote>
+            </div>
+        </aside>
+
+    </main>
+    
+</body>
+</html>

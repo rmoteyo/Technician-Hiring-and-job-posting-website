@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In | TechTalent</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" referrerpolicy="no-referrer" />
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="login.style.css">
+</head>
+<body>
+
+    <main class="auth-container">
+        <section class="info-sidebar">
+            <header class="brand">TechTalent</header>
+            
+            <div class="sidebar-hero">
+                <h1>World's Most Elite<br><span>Network of Certified Technicians</span></h1>
+                
+                <div class="features-grid">
+                    <div class="feature-box">
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-rocket"></i>
+                        </div>
+                        <div class="feature-text">
+                            <h3>100% Verified</h3>
+                            <p>Candidates undergo rigorous certification.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-box">
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-bolt"></i> </div>
+                        <div class="feature-text">
+                            <h3>Rapid Response</h3>
+                            <p>Fast deployment of elite engineering talent.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="form-container">
+            <div class="form-card">
+                <p class="mobile-logo">TechTalent</p> 
+                
+                <h2 class="form-title">log into TechTalent</h2>
+                <p class="form-subtitle">Access thousands of our technicians</p>
+
+                <button type="button" class="btn-google">
+                    <i class="ph ph-google-logo"></i>
+                    <span>Continue with Google</span>
+                </button>
+
+                <div class="divider">
+                    <span>Or sign in with email</span>
+                </div>
+
+                <form class="auth-form" action="home.html" method="POST">
+                    
+                    <div class="input-group">
+                        <i class="fa fa-envelope input-icon" aria-hidden="true"></i>
+                        <input type="email" placeholder="Email" required>
+                    </div>
+
+                    <div class="input-group password-group">
+                        <i class="fa fa-lock input-icon" aria-hidden="true"></i>
+                        <input type="password" id="password-field" placeholder="Password" required>
+                        <i class="ph ph-eye toggle-password"></i>
+                        <a href="#" class="forgot-link">Forgot password?</a>
+                    </div>
+
+                    <label class="terms-label">
+                        <input type="checkbox" name="subscribe" value="newsletter" required>
+                        <span>I agree to the terms and conditions</span>
+                    </label>
+
+                    <button type="submit" class="btn-submit"><a href="home.html">
+                        Sign in to TechTalent</button></a>
+                </form>
+
+                <p class="switch-auth">Don't have an account? <a href="#">Create an account</a></p>
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>

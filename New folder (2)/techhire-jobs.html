@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>TechHire — Find Technical Roles</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="techhire.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <span class="logo-dot"></span>TechHire
+  </div>
+  <div class="nav-links">
+    <a href="#" class="active">Find Work</a>
+    <a href="home.html">Hire Talent</a>
+    <a href="certification.html">Certifications</a>
+    <a href="#">Resources</a>
+    <a href="#" class="nav-cta">Post a Job</a>
+  </div>
+</nav>
+
+<!-- SEARCH HERO -->
+<div class="search-hero">
+  <div class="search-hero-inner">
+    <h1 class="search-title">Find your next <span>technical role</span></h1>
+    <p class="search-subtitle">14,280 jobs from 3,400+ verified tech companies</p>
+
+    <div class="search-bar">
+      <div class="search-input-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" placeholder="Job title, keyword, or company" value="Automation Engineer"/>
+      </div>
+      <div class="location-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-4-4-7-7.5-7-11a7 7 0 0 1 14 0c0 3.5-3 7-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        <input type="text" placeholder="City or remote"/>
+      </div>
+      <button class="search-btn">Search Jobs</button>
+    </div>
+
+    <div class="search-tags">
+      <span class="search-tag active">Automation Systems</span>
+      <span class="search-tag active">Industrial IoT</span>
+      <span class="search-tag">PLC Programming</span>
+      <span class="search-tag">SCADA</span>
+      <span class="search-tag">Robotics</span>
+      <span class="search-tag">Embedded Systems</span>
+    </div>
+  </div>
+</div>
+
+<!-- BODY -->
+<div class="page-body">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <span class="sidebar-title">Filters</span>
+      <button class="clear-btn">Clear all</button>
+    </div>
+
+    <div class="filter-group">
+      <p class="filter-label">Specialty</p>
+      <div class="checkbox-list">
+        <label class="checkbox-item"><input type="checkbox" checked/><label>Automation Systems</label><span class="count">342</span></label>
+        <label class="checkbox-item"><input type="checkbox"/><label>Robotics Engineering</label><span class="count">218</span></label>
+        <label class="checkbox-item"><input type="checkbox" checked/><label>Industrial IoT</label><span class="count">185</span></label>
+        <label class="checkbox-item"><input type="checkbox"/><label>PLC Programming</label><span class="count">127</span></label>
+        <label class="checkbox-item"><input type="checkbox"/><label>Control Systems</label><span class="count">94</span></label>
+      </div>
+    </div>
+
+    <div class="filter-group">
+      <p class="filter-label">Salary Range (Annual)</p>
+      <div class="range-wrap">
+        <div class="range-labels"><span>$40k</span><span id="salary-val">$135k+</span></div>
+        <input type="range" min="40" max="200" value="135" id="salary-range" oninput="document.getElementById('salary-val').textContent='$'+this.value+'k+'"/>
+      </div>
+    </div>
+
+    <div class="filter-group">
+      <p class="filter-label">Distance</p>
+      <div class="range-wrap">
+        <div class="range-labels"><span>Within</span><span id="dist-val">25 miles</span></div>
+        <input type="range" min="5" max="100" value="25" id="dist-range" oninput="document.getElementById('dist-val').textContent=this.value+' miles'"/>
+      </div>
+    </div>
+
+    <div class="filter-group">
+      <p class="filter-label">Experience</p>
+      <div class="exp-pills">
+        <button class="exp-pill active" onclick="togglePill(this)">1–3 yr</button>
+        <button class="exp-pill active" onclick="togglePill(this)">Mid-level</button>
+        <button class="exp-pill" onclick="togglePill(this)">Senior</button>
+        <button class="exp-pill" onclick="togglePill(this)">Lead</button>
+      </div>
+    </div>
+
+    <div class="filter-group">
+      <p class="filter-label">Work Type</p>
+      <div class="wtype-list">
+        <label class="wtype-item"><input type="radio" name="wtype" checked/><label>Any</label></label>
+        <label class="wtype-item"><input type="radio" name="wtype"/><label>On-site</label></label>
+        <label class="wtype-item"><input type="radio" name="wtype"/><label>Hybrid</label></label>
+        <label class="wtype-item"><input type="radio" name="wtype"/><label>Remote</label></label>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div class="results-header">
+      <p class="results-count">Showing <span>342 results</span> for Automation Engineering</p>
+      <div class="sort-wrap">
+        <label>Sort by</label>
+        <select>
+          <option>Most Recent</option>
+          <option>Highest Salary</option>
+          <option>Best Match</option>
+          <option>Company Rating</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="job-list">
+
+      <!-- Card 1 -->
+      <div class="job-card featured">
+        <span class="featured-label">⚡ Featured</span>
+        <div class="card-top">
+          <div class="company-logo">GS</div>
+          <div class="card-meta">
+            <div class="card-title-row">
+              <span class="job-title">Senior Systems Automation Engineer</span>
+              <span class="verified-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                Verified
+              </span>
+            </div>
+            <div class="company-loc">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-4-4-7-7.5-7-11a7 7 0 0 1 14 0c0 3.5-3 7-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              Globaltech Systems &nbsp;·&nbsp; Houston, TX (On-site)
+            </div>
+          </div>
+          <div class="salary-wrap">
+            <span class="salary">$125k – $145k</span>
+            <span class="salary-label">Annual Salary</span>
+          </div>
+        </div>
+        <p class="card-desc">Lead design and implementation of large-scale PLC architecture and safety platforms. Experience with Siemens TIA Portal, Allen Bradley Studio 5000, and industrial networking protocols essential.</p>
+        <div class="card-footer">
+          <div class="skill-tags">
+            <span class="skill-tag">Siemens S7</span>
+            <span class="skill-tag">SCADA</span>
+            <span class="skill-tag">Python</span>
+          </div>
+          <div class="card-actions">
+            <button class="save-btn" onclick="toggleSave(this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+            </button>
+            <button class="apply-btn">Quick Apply</button>
+          </div>
+        </div>
+        <p class="card-age">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Posted 2 hours ago &nbsp;·&nbsp; 38 applicants
+        </p>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="job-card">
+        <div class="card-top">
+          <div class="company-logo">NX</div>
+          <div class="card-meta">
+            <div class="card-title-row">
+              <span class="job-title">Robotics Integration Specialist</span>
+              <span class="verified-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                Verified
+              </span>
+            </div>
+            <div class="company-loc">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-4-4-7-7.5-7-11a7 7 0 0 1 14 0c0 3.5-3 7-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              Nexus Manufacturing &nbsp;·&nbsp; Austin, TX (Hybrid)
+            </div>
+          </div>
+          <div class="salary-wrap">
+            <span class="salary">$95k – $138k</span>
+            <span class="salary-label">Annual Salary</span>
+          </div>
+        </div>
+        <p class="card-desc">Design and commission FANUC and KUKA robotic assembly line systems for high-volume manufacturing. Work closely with process engineers to ensure integration meets safety standards.</p>
+        <div class="card-footer">
+          <div class="skill-tags">
+            <span class="skill-tag">FANUC</span>
+            <span class="skill-tag">KUKA</span>
+            <span class="skill-tag">ISO 10218</span>
+          </div>
+          <div class="card-actions">
+            <button class="save-btn" onclick="toggleSave(this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+            </button>
+            <button class="apply-btn">Quick Apply</button>
+          </div>
+        </div>
+        <p class="card-age">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Posted 1 day ago &nbsp;·&nbsp; 52 applicants
+        </p>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="job-card">
+        <div class="card-top">
+          <div class="company-logo">IP</div>
+          <div class="card-meta">
+            <div class="card-title-row">
+              <span class="job-title">Lead PLC Programmer</span>
+            </div>
+            <div class="company-loc">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-4-4-7-7.5-7-11a7 7 0 0 1 14 0c0 3.5-3 7-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              Iron Power Industrial &nbsp;·&nbsp; Chicago, IL (On-site)
+            </div>
+          </div>
+          <div class="salary-wrap">
+            <span class="salary">$118k – $158k</span>
+            <span class="salary-label">Annual Salary</span>
+          </div>
+        </div>
+        <p class="card-desc">Design and maintain control systems for mineral processing automation. Responsible for full automation cycle from requirement gathering to commissioning of PLC-based control cabinets.</p>
+        <div class="card-footer">
+          <div class="skill-tags">
+            <span class="skill-tag">Allen Bradley</span>
+            <span class="skill-tag">Ladder Logic</span>
+            <span class="skill-tag">HMI</span>
+          </div>
+          <div class="card-actions">
+            <button class="save-btn" onclick="toggleSave(this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+            </button>
+            <button class="apply-btn">Quick Apply</button>
+          </div>
+        </div>
+        <p class="card-age">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Posted 3 days ago &nbsp;·&nbsp; 71 applicants
+        </p>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="job-card featured">
+        <span class="featured-label">⚡ Featured</span>
+        <div class="card-top">
+          <div class="company-logo">CV</div>
+          <div class="card-meta">
+            <div class="card-title-row">
+              <span class="job-title">Industrial IoT Solutions Architect</span>
+              <span class="verified-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                Verified
+              </span>
+            </div>
+            <div class="company-loc">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-4-4-7-7.5-7-11a7 7 0 0 1 14 0c0 3.5-3 7-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              Covanta Digital &nbsp;·&nbsp; Remote (US)
+            </div>
+          </div>
+          <div class="salary-wrap">
+            <span class="salary">$140k – $175k</span>
+            <span class="salary-label">Annual Salary</span>
+          </div>
+        </div>
+        <p class="card-desc">Architect edge-to-cloud IIoT solutions for large-scale manufacturing clients. Define sensor data pipelines, OPC-UA integrations, and real-time dashboards using Azure IoT and custom firmware stacks.</p>
+        <div class="card-footer">
+          <div class="skill-tags">
+            <span class="skill-tag">OPC-UA</span>
+            <span class="skill-tag">Azure IoT</span>
+            <span class="skill-tag">MQTT</span>
+            <span class="skill-tag">Edge Computing</span>
+          </div>
+          <div class="card-actions">
+            <button class="save-btn" onclick="toggleSave(this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+            </button>
+            <button class="apply-btn">Quick Apply</button>
+          </div>
+        </div>
+        <p class="card-age">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Posted 5 hours ago &nbsp;·&nbsp; 19 applicants
+        </p>
+      </div>
+
+    </div>
+
+    <!-- PAGINATION -->
+    <div class="pagination">
+      <button class="page-btn arrow">‹</button>
+      <button class="page-btn active">1</button>
+      <button class="page-btn">2</button>
+      <button class="page-btn">3</button>
+      <span style="color:var(--text-muted);font-size:0.82rem">…</span>
+      <button class="page-btn">18</button>
+      <button class="page-btn arrow">›</button>
+    </div>
+
+  </main>
+</div>
+
+<script>
+function toggleSave(btn){
+  const saved = btn.dataset.saved === 'true';
+  btn.dataset.saved = !saved;
+  btn.style.background = saved ? '' : 'var(--blue-accent-light)';
+  btn.style.borderColor = saved ? '' : 'var(--blue-accent)';
+  btn.style.color = saved ? '' : 'var(--blue-accent)';
+}
+function togglePill(el){
+  el.classList.toggle('active');
+}
+document.querySelectorAll('.search-tag').forEach(t=>{
+  t.addEventListener('click',()=>t.classList.toggle('active'));
+});
+document.querySelectorAll('.page-btn:not(.arrow)').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.page-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>

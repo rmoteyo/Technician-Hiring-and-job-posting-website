@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechFind | Hire Trusted Local Technicians</title>
+    <!-- Google Fonts & FontAwesome for Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- RESET & VARIABLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2563eb;    /* Deep Blue */
+            --secondary-color: #1e293b;  /* Slate Dark */
+            --accent-color: #3b82f6;     /* Sky Accent */
+            --background-light: #f8fafc; /* Crisp Light Gray */
+            --text-dark: #0f172a;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --radius: 8px;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+            background-color: #ffffff;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .grid {
+            display: grid;
+            gap: 24px;
+        }
+
+        /* --- BUTTONS --- */
+        .btn-primary, .btn-secondary, .btn-search {
+            padding: 10px 20px;
+            border-radius: var(--radius);
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: #ffffff;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background-color: #1d4ed8;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--primary-color);
+            border: 1px solid var(--primary-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(37, 99, 235, 0.05);
+        }
+
+        /* --- NAVBAR --- */
+        .navbar {
+            height: 70px;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            background: #ffffff;
+            z-index: 100;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--secondary-color);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--primary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            padding: 80px 0;
+            background-color: var(--background-light);
+        }
+
+        .hero-container {
+            display: flex;
+            align-items: center;
+            gap: 48px;
+        }
+
+        .hero-text {
+            flex: 1.2;
+        }
+
+        .hero-text h1 {
+            font-size: 48px;
+            font-weight: 700;
+            line-height: 1.2;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+        }
+
+        .hero-text p {
+            font-size: 18px;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+        }
+
+        .hero-image {
+            flex: 0.8;
+            display: flex;
+            justify-content: center;
+        }
+
+        .hero-image img {
+            width: 100%;
+            max-width: 450px;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            object-fit: cover;
+        }
+
+        /* Search Box Component */
+        .search-box {
+            display: flex;
+            background: #ffffff;
+            padding: 8px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            gap: 8px;
+        }
+
+        .input-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 12px;
+            flex: 1;
+        }
+
+        .location-input {
+            border-left: 1px solid var(--border-color);
+        }
+
+        .input-wrapper i {
+            color: var(--text-muted);
+        }
+
+        .input-wrapper input {
+            border: none;
+            outline: none;
+            width: 100%;
+            font-size: 15px;
+        }
+
+        .btn-search {
+            background-color: var(--secondary-color);
+            color: #ffffff;
+            border: none;
+            padding: 12px 28px;
+        }
+
+        .btn-search:hover {
+            background-color: var(--text-dark);
+        }
+
+        /* --- SECTIONS COMMON --- */
+        .section-title {
+            font-size: 32px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 48px;
+            color: var(--secondary-color);
+        }
+
+        .categories, .how-it-works {
+            padding: 80px 0;
+        }
+
+        /* --- CATEGORIES --- */
+        .categories-grid {
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        }
+
+        .category-card {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            padding: 32px 24px;
+            border-radius: var(--radius);
+            text-align: center;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .category-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow);
+        }
+
+        .category-card i {
+            font-size: 36px;
+            margin-bottom: 16px;
+        }
+
+        .icon-electric { color: #eab308; }
+        .icon-plumbing { color: #3b82f6; }
+        .icon-it { color: #10b981; }
+        .icon-hvac { color: #ef4444; }
+
+        .category-card h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .category-card p {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* --- HOW IT WORKS --- */
+        .how-it-works {
+            background-color: var(--background-light);
+        }
+
+        .steps-grid {
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+
+        .step-card {
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary-color);
+            color: #ffffff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 600;
+            margin: 0 auto 20px auto;
+        }
+
+        .step-card h3 {
+            margin-bottom: 12px;
+            font-size: 20px;
+        }
+
+        .step-card p {
+            color: var(--text-muted);
+        }
+
+        /* --- FOOTER --- */
+        .footer {
+            background-color: var(--secondary-color);
+            color: #ffffff;
+            padding: 40px 0;
+            font-size: 14px;
+        }
+
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .footer-links a {
+            color: #94a3b8;
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            color: #ffffff;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <nav class="nav-links">
+                <a href="#categories">Find Services</a>
+                <a href="#how-it-works">How It Works</a>
+                <a href="signin page .html" class="btn-secondary">Join as a Tech</a>
+                <a href="login page.html" class="btn-primary">Sign In</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="container hero-container">
+            <div class="hero-text">
+                <h1>Expert Technicians,<br>On Demand.</h1>
+                <p>Connect with verified, top-rated local professionals for plumbing, electrical, IT support, and appliance repairs. Secure payments and guaranteed satisfaction.</p>
+                
+                <!-- Search Bar Module -->
+                <div class="search-box">
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-screwdriver-wrench"></i>
+                        <input type="text" placeholder="What service do you need?">
+                    </div>
+                    <div class="input-wrapper location-input">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <input type="text" placeholder="Your City or Postal Code">
+                    </div>
+                    <button class="btn-search">Search</button>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="photo-1621905251189-08b45d6a269e.jfif" alt="Technician working on electrical panel">
+            </div>
+        </div>
+    </section>
+
+    <!-- POPULAR CATEGORIES -->
+    <section id="categories" class="categories">
+        <div class="container">
+            <h2 class="section-title"> Categories</h2>
+            <div class="grid categories-grid">
+                <div class="category-card">
+        
+                    <h3>Electrical</h3>
+                    <p>Short circuits, wiring, fixture installations.</p>
+                </div>
+                <div class="category-card">
+                    
+                    <h3>Plumbing</h3>
+                    <p>Leak repairs, pipe installs, drain cleaning.</p>
+                </div>
+                <div class="category-card">
+                    
+                    <h3>IT & Network</h3>
+                    <p>Wi-Fi setup, hardware repair, smart home config.</p>
+                </div>
+                <div class="category-card">
+                    
+                    <h3>HVAC & Cooling</h3>
+                    <p>AC maintenance, heating fixes, ventilation.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="how-it-works" class="how-it-works">
+        <div class="container">
+            <h2 class="section-title">How TechFind Works</h2>
+            <div class="grid steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3>Post Your Job</h3>
+                    <p>Describe your issue, set a tentative budget, and add photos if necessary. It takes less than 2 minutes.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3>Receive Bids</h3>
+                    <p>Verified local technicians review your request and submit custom price offers and timelines.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3>Secure Escrow</h3>
+                    <p>Accept your preferred offer and fund the secure escrow account. Funds are held safely until the work is done.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   
+
+</body>
+</html>

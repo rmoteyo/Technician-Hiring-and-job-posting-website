@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technician Expertise Selection | TechTalent</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="tech.css">
+</head>
+<body>
+
+    <header class="site-header"> 
+        <nav class="nav-container"> 
+            <div class="nav-logo">TechTalent</div>
+            <ul class="nav-links"> 
+               
+            </ul>
+            <div class="nav-auth">
+            </div>
+        </nav>
+    </header>
+
+    <main class="page-wrapper">
+        
+        <section class="onboarding-header">
+            <div class="hero-info">
+                <h1>Professional Expertise</h1>
+                <p>Specify your core technical focus and hands-on skills.</p>
+            </div>
+            
+            <div class="steps-indicator">
+                <div class="step step-complete">
+                    <span class="step-num">1</span>
+                    <span class="step-label">Identity</span>
+                </div>
+                <div class="step step-active">
+                    <span class="step-num">2</span>
+                    <span class="step-label">Expertise</span>
+                </div>
+                <div class="step">
+                    <span class="step-num">3</span>
+                    <span class="step-label">Verify</span>
+                </div>
+            </div>
+        </section>
+
+
+        <form action="certification.html" method="POST" class="expertise-form">
+            <section class="form-section">
+                <h2>Select your area of expertise</h2>
+                
+                <div class="grid-cards-container">
+                    <label class="selectable-card">
+                        <input type="radio" name="expertise_area" value="robotics" required>
+                        <div class="card-inner">
+                            <img src="image1.jpg" alt="Robotics automation workspace infrastructure engineering">
+                            <span>Robotics Engineer</span>
+                        </div>
+                    </label>
+
+                    <label class="selectable-card">
+                        <input type="radio" name="expertise_area" value="electrical">
+                        <div class="card-inner">
+                            <img src="OIP1.webp" alt="High voltage wiring panel configurations">
+                            <span>Electrical Technician</span>
+                        </div>
+                    </label>
+
+                    <label class="selectable-card">
+                        <input type="radio" name="expertise_area" value="automation">
+                        <div class="card-inner">
+                            <img src="OP.webp" alt="Smart home hardware array network infrastructure">
+                            <span>Automation Systems Installer</span>
+                        </div>
+                    </label>
+
+                    <label class="selectable-card">
+                        <input type="radio" name="expertise_area" value="biomedical">
+                        <div class="card-inner">
+                            <img src="OIP3.webp" alt="Medical lab testing equipment maintenance diagnostics">
+                            <span>Biomedical Engineer</span>
+                        </div>
+                    </label>
+
+                    <label class="selectable-card">
+                        <input type="radio" name="expertise_area" value="generators">
+                        <div class="card-inner">
+                            <img src="OIP4.webp" alt="Industrial alternate energy grid backup systems generator">
+                            <span>Generator Maintenance Technician</span>
+                        </div>
+                    </label>
+
+                    <label class="selectable-card">
+                        <input type="radio" name="expertise_area" value="marketing">
+                        <div class="card-inner">
+                            <img src="download.webp" alt="Business development consulting metrics data analysis">
+                            <span>Marketing Specialist</span>
+                        </div>
+                    </label>
+
+                    <label class="selectable-card">
+                        <input type="radio" name="expertise_area" value="fluid_climate">
+                        <div class="card-inner">
+                            <img src="OIP6.webp" alt="HVAC air quality piping ventilation system routing">
+                            <span>Fluid & Climate Systems</span>
+                        </div>
+                    </label>
+
+                    <label class="selectable-card">
+                        <input type="radio" name="expertise_area" value="appliances">
+                        <div class="card-inner">
+                            <img src="OIP9.webp" alt="Commercial appliance utility circuit diagnosis and repair">
+                            <span>Appliance Repair Technician</span>
+                        </div>
+                    </label>
+                </div>
+            </section>
+
+            <section class="form-section">
+                <h2>Experience Level</h2>
+                
+                <div class="experience-tier-row">
+                    <label class="tier-card">
+                        <input type="radio" name="experience_level" value="entry" required>
+                        <div class="tier-content">
+                            <h3>Entry Level</h3>
+                            <p>1-3 years on site under active supervision.</p>
+                        </div>
+                    </label>
+
+                    <label class="tier-card">
+                        <input type="radio" name="experience_level" value="experienced">
+                        <div class="tier-content">
+                            <h3>Experienced</h3>
+                            <p>3-5 years on site with minimal supervision.</p>
+                        </div>
+                    </label>
+
+                    <label class="tier-card">
+                        <input type="radio" name="experience_level" value="master">
+                        <div class="tier-content">
+                            <h3>Master</h3>
+                            <p>5+ years on site with minimal to no supervision required.</p>
+                        </div>
+                    </label>
+                </div>
+            </section>
+
+            <section class="form-section subskills-section">
+                <div class="section-heading-block">
+                    <h3><i class="fa-solid fa-bolt icon-accent"></i> Popular Sub-Skills</h3>
+                    <p class="subtitle">Select up to 8 specialized competencies within Electrical systems.</p>
+                </div>
+
+                <div class="tags-flexbox">
+                    <label class="tag-pill">
+                        <input type="checkbox" name="skills" value="plc">
+                        <span class="pill-custom">
+                            <span>PLC Programming</span>
+                            <span class="pill-indicator-icon"><i class="fa-solid fa-plus"></i></span>
+                        </span>
+                    </label>
+
+                    <label class="tag-pill">
+                        <input type="checkbox" name="skills" value="industrial-controls" checked>
+                        <span class="pill-custom">
+                            <span>Industrial Controls</span>
+                            <span class="pill-indicator-icon"><i class="fa-solid fa-check"></i></span>
+                        </span>
+                    </label>
+
+                    <label class="tag-pill">
+                        <input type="checkbox" name="skills" value="3-phase-wiring">
+                        <span class="pill-custom">
+                            <span>3-Phase Wiring</span>
+                            <span class="pill-indicator-icon"><i class="fa-solid fa-plus"></i></span>
+                        </span>
+                    </label>
+
+                    <label class="tag-pill">
+                        <input type="checkbox" name="skills" value="conduit-bending">
+                        <span class="pill-custom">
+                            <span>Conduit Bending</span>
+                            <span class="pill-indicator-icon"><i class="fa-solid fa-plus"></i></span>
+                        </span>
+                    </label>
+                </div>
+            </section>
+
+            <footer class="form-navigation-actions">
+                <a href="technician expertise selection.html" class="btn-secondary"><i class="fa-solid fa-chevron-left"></i> Back</a>
+                 <a href="certification.html" class="btn-secondary"><i class="fa-solid fa-chevron-left">Proceed to  certifiaction</i>
+        </form>
+    </main>
+
+</body>
+</html>
